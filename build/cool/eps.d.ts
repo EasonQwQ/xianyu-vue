@@ -11,11 +11,6 @@ declare namespace Eps {
 		name?: string;
 
 		/**
-		 * 创建者ID
-		 */
-		userId?: number;
-
-		/**
 		 * 上级部门ID
 		 */
 		parentId?: number;
@@ -276,11 +271,6 @@ declare namespace Eps {
 		departmentId?: number;
 
 		/**
-		 * 创建者ID
-		 */
-		userId?: number;
-
-		/**
 		 * 姓名
 		 */
 		name?: string;
@@ -326,14 +316,34 @@ declare namespace Eps {
 		remark?: string;
 
 		/**
+		 * 积分余额
+		 */
+		pointsBalance?: number;
+
+		/**
 		 * 状态 0-禁用 1-启用
 		 */
 		status?: number;
 
 		/**
+		 * 微信openid
+		 */
+		wxOpenid?: string;
+
+		/**
 		 * socketId
 		 */
 		socketId?: string;
+
+		/**
+		 * 展示id
+		 */
+		showId?: string;
+
+		/**
+		 * 默认俱乐部ID
+		 */
+		defaultClubId?: number;
 
 		/**
 		 * 创建时间
@@ -406,11 +416,6 @@ declare namespace Eps {
 		 * 更新时间
 		 */
 		updateTime?: string;
-
-		/**
-		 * 昵称
-		 */
-		userName?: string;
 
 		/**
 		 * 任意键值
@@ -646,6 +651,202 @@ declare namespace Eps {
 		[key: string]: any;
 	}
 
+	interface PointsRecordEntity {
+		/**
+		 * ID
+		 */
+		id?: number;
+
+		/**
+		 * 用户ID
+		 */
+		userId?: number;
+
+		/**
+		 * 展示账号
+		 */
+		showId?: string;
+
+		/**
+		 * 变动类型: exchange-兑换充值 adjust-后台调整 consume-消费扣除
+		 */
+		changeType?: string;
+
+		/**
+		 * 变动积分数(正=增加,负=减少)
+		 */
+		changePoints?: number;
+
+		/**
+		 * 变动前余额
+		 */
+		beforeBalance?: number;
+
+		/**
+		 * 变动后余额
+		 */
+		afterBalance?: number;
+
+		/**
+		 * 业务类型
+		 */
+		bizType?: string;
+
+		/**
+		 * 业务ID
+		 */
+		bizId?: number;
+
+		/**
+		 * 备注
+		 */
+		remark?: string;
+
+		/**
+		 * 创建时间
+		 */
+		createTime?: string;
+
+		/**
+		 * 更新时间
+		 */
+		updateTime?: string;
+
+		/**
+		 * 任意键值
+		 */
+		[key: string]: any;
+	}
+
+	interface RedeemCodeEntity {
+		/**
+		 * ID
+		 */
+		id?: number;
+
+		/**
+		 * 兑换码哈希(SHA256)
+		 */
+		codeHash?: string;
+
+		/**
+		 * 兑换码掩码(前4后4)
+		 */
+		codeMask?: string;
+
+		/**
+		 * 可充值积分
+		 */
+		points?: number;
+
+		/**
+		 * 状态: 0-未使用 1-已使用 2-禁用 3-过期
+		 */
+		status?: number;
+
+		/**
+		 * 批次号
+		 */
+		batchNo?: string;
+
+		/**
+		 * 过期时间
+		 */
+		expireTime?: Date;
+
+		/**
+		 * 使用者ID
+		 */
+		usedByUserId?: number;
+
+		/**
+		 * 使用者showId
+		 */
+		usedShowId?: string;
+
+		/**
+		 * 使用时间
+		 */
+		usedTime?: Date;
+
+		/**
+		 * 备注
+		 */
+		remark?: string;
+
+		/**
+		 * 创建时间
+		 */
+		createTime?: string;
+
+		/**
+		 * 更新时间
+		 */
+		updateTime?: string;
+
+		/**
+		 * 任意键值
+		 */
+		[key: string]: any;
+	}
+
+	interface RedeemLogEntity {
+		/**
+		 * ID
+		 */
+		id?: number;
+
+		/**
+		 * 兑换码(明文,仅日志)
+		 */
+		code?: string;
+
+		/**
+		 * 兑换showId
+		 */
+		showId?: string;
+
+		/**
+		 * IP地址
+		 */
+		ip?: string;
+
+		/**
+		 * User-Agent
+		 */
+		userAgent?: string;
+
+		/**
+		 * 是否成功: 0-失败 1-成功
+		 */
+		success?: number;
+
+		/**
+		 * 失败原因
+		 */
+		failReason?: string;
+
+		/**
+		 * 充值积分数
+		 */
+		points?: number;
+
+		/**
+		 * 创建时间
+		 */
+		createTime?: string;
+
+		/**
+		 * 更新时间
+		 */
+		updateTime?: string;
+
+		/**
+		 * 任意键值
+		 */
+		[key: string]: any;
+	}
+
 	interface SpaceInfoEntity {
 		/**
 		 * ID
@@ -740,41 +941,46 @@ declare namespace Eps {
 		[key: string]: any;
 	}
 
-	interface TaskInfoEntity {
+	interface XianyuConfigEntity {
 		/**
 		 * ID
 		 */
 		id?: number;
 
 		/**
-		 * 任务ID
-		 */
-		jobId?: string;
-
-		/**
-		 * 任务配置
-		 */
-		repeatConf?: string;
-
-		/**
-		 * 名称
+		 * 配置名称
 		 */
 		name?: string;
 
 		/**
-		 * cron
+		 * 开放平台AppKey
 		 */
-		cron?: string;
+		appKey?: string;
 
 		/**
-		 * 最大执行次数 不传为无限次
+		 * 开放平台AppSecret
 		 */
-		limit?: number;
+		appSecret?: string;
 
 		/**
-		 * 每间隔多少毫秒执行一次 如果cron设置了 这项设置就无效
+		 * API域名
 		 */
-		every?: number;
+		domain?: string;
+
+		/**
+		 * 订单推送回调URL
+		 */
+		orderNotifyUrl?: string;
+
+		/**
+		 * 商品回调URL
+		 */
+		productNotifyUrl?: string;
+
+		/**
+		 * 状态: 0-禁用 1-启用
+		 */
+		status?: number;
 
 		/**
 		 * 备注
@@ -782,54 +988,66 @@ declare namespace Eps {
 		remark?: string;
 
 		/**
-		 * 状态 0-停止 1-运行
+		 * 创建时间
+		 */
+		createTime?: string;
+
+		/**
+		 * 更新时间
+		 */
+		updateTime?: string;
+
+		/**
+		 * 任意键值
+		 */
+		[key: string]: any;
+	}
+
+	interface XianyuVirtualGoodsEntity {
+		/**
+		 * ID
+		 */
+		id?: number;
+
+		/**
+		 * 商品编码
+		 */
+		goodsNo?: string;
+
+		/**
+		 * 商品名称
+		 */
+		goodsName?: string;
+
+		/**
+		 * 商品类型: 1-直充 2-卡密 3-券码
+		 */
+		goodsType?: number;
+
+		/**
+		 * 售价（分）
+		 */
+		price?: number;
+
+		/**
+		 * 库存
+		 */
+		stock?: number;
+
+		/**
+		 * 状态: 0-下架 1-上架
 		 */
 		status?: number;
 
 		/**
-		 * 开始时间
+		 * 关联兑换码面额
 		 */
-		startDate?: Date;
+		redeemPoints?: number;
 
 		/**
-		 * 结束时间
+		 * 备注
 		 */
-		endDate?: Date;
-
-		/**
-		 * 数据
-		 */
-		data?: string;
-
-		/**
-		 * 执行的service实例ID
-		 */
-		service?: string;
-
-		/**
-		 * 状态 0-系统 1-用户
-		 */
-		type?: number;
-
-		/**
-		 * 下一次执行时间
-		 */
-		nextRunTime?: Date;
-
-		/**
-		 * 状态 0-cron 1-时间间隔
-		 */
-		taskType?: number;
-
-		/**
-		 * undefined
-		 */
-		lastExecuteTime?: Date;
-
-		/**
-		 * undefined
-		 */
-		lockExpireTime?: Date;
+		remark?: string;
 
 		/**
 		 * 创建时间
@@ -847,138 +1065,81 @@ declare namespace Eps {
 		[key: string]: any;
 	}
 
-	interface UserAddressEntity {
+	interface XianyuVirtualOrderEntity {
 		/**
 		 * ID
 		 */
 		id?: number;
 
 		/**
-		 * 用户ID
+		 * 管家订单号
 		 */
-		userId?: number;
+		orderNo?: string;
 
 		/**
-		 * 联系人
+		 * 货源订单号
 		 */
-		contact?: string;
+		outOrderNo?: string;
 
 		/**
-		 * 手机号
+		 * 订单类型: 1-直充 2-卡密 3-券码
 		 */
-		phone?: string;
+		orderType?: number;
 
 		/**
-		 * 省
+		 * 订单状态: 10-处理中 20-成功 30-失败
 		 */
-		province?: string;
+		orderStatus?: number;
 
 		/**
-		 * 市
+		 * 商品编码
 		 */
-		city?: string;
+		goodsNo?: string;
 
 		/**
-		 * 区
+		 * 购买数量
 		 */
-		district?: string;
+		buyQuantity?: number;
 
 		/**
-		 * 地址
+		 * 商品售价（分）
 		 */
-		address?: string;
+		price?: number;
 
 		/**
-		 * 是否默认
+		 * 买家支付金额（分）
 		 */
-		isDefault?: boolean;
+		amount?: number;
 
 		/**
-		 * 创建时间
+		 * 买家闲鱼账号
 		 */
-		createTime?: string;
+		buyerAccount?: string;
 
 		/**
-		 * 更新时间
+		 * 闲鱼订单号
 		 */
-		updateTime?: string;
+		bizOrderNo?: string;
 
 		/**
-		 * 任意键值
+		 * 管家商品ID
 		 */
-		[key: string]: any;
-	}
-
-	interface UserInfoEntity {
-		/**
-		 * ID
-		 */
-		id?: number;
+		productId?: number;
 
 		/**
-		 * 登录唯一ID
+		 * 关联兑换码ID
 		 */
-		unionid?: string;
+		redeemCodeId?: number;
 
 		/**
-		 * 头像
+		 * 回调通知URL
 		 */
-		avatarUrl?: string;
+		notifyUrl?: string;
 
 		/**
-		 * 昵称
+		 * 备注
 		 */
-		nickName?: string;
-
-		/**
-		 * 手机号
-		 */
-		phone?: string;
-
-		/**
-		 * 性别
-		 */
-		gender?: number;
-
-		/**
-		 * 状态
-		 */
-		status?: number;
-
-		/**
-		 * 登录方式
-		 */
-		loginType?: number;
-
-		/**
-		 * 密码
-		 */
-		password?: string;
-
-		/**
-		 * 介绍
-		 */
-		description?: string;
-
-		/**
-		 * 生日
-		 */
-		birthday?: string;
-
-		/**
-		 * 省
-		 */
-		province?: string;
-
-		/**
-		 * 市
-		 */
-		city?: string;
-
-		/**
-		 * 区
-		 */
-		district?: string;
+		remark?: string;
 
 		/**
 		 * 创建时间
@@ -1061,6 +1222,21 @@ declare namespace Eps {
 		list: RecycleDataEntity[];
 	}
 
+	interface RedeemPoints_recordPageResponse {
+		pagination: PagePagination;
+		list: PointsRecordEntity[];
+	}
+
+	interface RedeemRedeem_codePageResponse {
+		pagination: PagePagination;
+		list: RedeemCodeEntity[];
+	}
+
+	interface RedeemRedeem_logPageResponse {
+		pagination: PagePagination;
+		list: RedeemLogEntity[];
+	}
+
 	interface SpaceInfoPageResponse {
 		pagination: PagePagination;
 		list: SpaceInfoEntity[];
@@ -1071,19 +1247,19 @@ declare namespace Eps {
 		list: SpaceTypeEntity[];
 	}
 
-	interface TaskInfoPageResponse {
+	interface XianyuXianyu_configPageResponse {
 		pagination: PagePagination;
-		list: TaskInfoEntity[];
+		list: XianyuConfigEntity[];
 	}
 
-	interface UserAddressPageResponse {
+	interface XianyuXianyu_virtual_goodsPageResponse {
 		pagination: PagePagination;
-		list: UserAddressEntity[];
+		list: XianyuVirtualGoodsEntity[];
 	}
 
-	interface UserInfoPageResponse {
+	interface XianyuXianyu_virtual_orderPageResponse {
 		pagination: PagePagination;
-		list: UserInfoEntity[];
+		list: XianyuVirtualOrderEntity[];
 	}
 
 	interface BaseCoding {
@@ -1112,9 +1288,44 @@ declare namespace Eps {
 
 	interface BaseComm {
 		/**
+		 * 获取腾讯云COS STS临时密钥
+		 */
+		getCosSTSCredentials(data?: any): Promise<any>;
+
+		/**
+		 * 获取腾讯云COS临时密钥
+		 */
+		getCosCredentials(data?: any): Promise<any>;
+
+		/**
+		 * 上传图片到腾讯云COS
+		 */
+		uploadImageToCos(data?: any): Promise<any>;
+
+		/**
+		 * testEnvironment
+		 */
+		testEnvironment(data?: any): Promise<any>;
+
+		/**
+		 * 上传文件到腾讯云COS
+		 */
+		uploadFileToCos(data?: any): Promise<any>;
+
+		/**
 		 * 修改个人信息
 		 */
 		personUpdate(data?: any): Promise<any>;
+
+		/**
+		 * 获取用户角色
+		 */
+		getUserRole(data?: any): Promise<any>;
+
+		/**
+		 * environment
+		 */
+		environment(data?: any): Promise<any>;
 
 		/**
 		 * 文件上传模式
@@ -1150,7 +1361,14 @@ declare namespace Eps {
 		 * 权限标识
 		 */
 		permission: {
+			getCosSTSCredentials: string;
+			getCosCredentials: string;
+			uploadImageToCos: string;
+			testEnvironment: string;
+			uploadFileToCos: string;
 			personUpdate: string;
+			getUserRole: string;
+			environment: string;
 			uploadMode: string;
 			permmenu: string;
 			program: string;
@@ -1163,7 +1381,14 @@ declare namespace Eps {
 		 * 权限状态
 		 */
 		_permission: {
+			getCosSTSCredentials: boolean;
+			getCosCredentials: boolean;
+			uploadImageToCos: boolean;
+			testEnvironment: boolean;
+			uploadFileToCos: boolean;
 			personUpdate: boolean;
+			getUserRole: boolean;
+			environment: boolean;
 			uploadMode: boolean;
 			permmenu: boolean;
 			program: boolean;
@@ -1177,9 +1402,19 @@ declare namespace Eps {
 
 	interface BaseOpen {
 		/**
+		 * 获得access_token
+		 */
+		getAccessToken(data?: any): Promise<any>;
+
+		/**
 		 * 刷新token
 		 */
 		refreshToken(data?: any): Promise<any>;
+
+		/**
+		 * 微信小程序登录
+		 */
+		wxLogin(data?: any): Promise<any>;
 
 		/**
 		 * 验证码
@@ -1205,7 +1440,9 @@ declare namespace Eps {
 		 * 权限标识
 		 */
 		permission: {
+			getAccessToken: string;
 			refreshToken: string;
+			wxLogin: string;
 			captcha: string;
 			login: string;
 			html: string;
@@ -1216,7 +1453,9 @@ declare namespace Eps {
 		 * 权限状态
 		 */
 		_permission: {
+			getAccessToken: boolean;
 			refreshToken: boolean;
+			wxLogin: boolean;
 			captcha: boolean;
 			login: boolean;
 			html: boolean;
@@ -1572,6 +1811,59 @@ declare namespace Eps {
 		request: Request;
 	}
 
+	interface Db {
+		/**
+		 * latency
+		 */
+		latency(data?: any): Promise<any>;
+
+		/**
+		 * health
+		 */
+		health(data?: any): Promise<any>;
+
+		/**
+		 * 权限标识
+		 */
+		permission: { latency: string; health: string };
+
+		/**
+		 * 权限状态
+		 */
+		_permission: { latency: boolean; health: boolean };
+
+		request: Request;
+	}
+
+	interface Comm {
+		/**
+		 * health
+		 */
+		health(data?: any): Promise<any>;
+
+		/**
+		 * info
+		 */
+		info(data?: any): Promise<any>;
+
+		/**
+		 * test
+		 */
+		test(data?: any): Promise<any>;
+
+		/**
+		 * 权限标识
+		 */
+		permission: { health: string; info: string; test: string };
+
+		/**
+		 * 权限状态
+		 */
+		_permission: { health: boolean; info: boolean; test: boolean };
+
+		request: Request;
+	}
+
 	interface DemoGoods {
 		/**
 		 * 删除
@@ -1883,6 +2175,78 @@ declare namespace Eps {
 		request: Request;
 	}
 
+	interface RedeemPoints_record {
+		/**
+		 * 分页查询
+		 */
+		page(data?: any): Promise<RedeemPoints_recordPageResponse>;
+
+		/**
+		 * 权限标识
+		 */
+		permission: { page: string };
+
+		/**
+		 * 权限状态
+		 */
+		_permission: { page: boolean };
+
+		request: Request;
+	}
+
+	interface RedeemRedeem_code {
+		/**
+		 * 批量生成兑换码
+		 */
+		generate(data?: any): Promise<any>;
+
+		/**
+		 * 禁用兑换码
+		 */
+		disable(data?: any): Promise<any>;
+
+		/**
+		 * 导出批次兑换码
+		 */
+		export(data?: any): Promise<any>;
+
+		/**
+		 * 分页查询
+		 */
+		page(data?: any): Promise<RedeemRedeem_codePageResponse>;
+
+		/**
+		 * 权限标识
+		 */
+		permission: { generate: string; disable: string; export: string; page: string };
+
+		/**
+		 * 权限状态
+		 */
+		_permission: { generate: boolean; disable: boolean; export: boolean; page: boolean };
+
+		request: Request;
+	}
+
+	interface RedeemRedeem_log {
+		/**
+		 * 分页查询
+		 */
+		page(data?: any): Promise<RedeemRedeem_logPageResponse>;
+
+		/**
+		 * 权限标识
+		 */
+		permission: { page: string };
+
+		/**
+		 * 权限状态
+		 */
+		_permission: { page: boolean };
+
+		request: Request;
+	}
+
 	interface SpaceInfo {
 		/**
 		 * 删除
@@ -1999,86 +2363,7 @@ declare namespace Eps {
 		request: Request;
 	}
 
-	interface TaskInfo {
-		/**
-		 * 删除
-		 */
-		delete(data?: any): Promise<any>;
-
-		/**
-		 * 修改
-		 */
-		update(data?: any): Promise<any>;
-
-		/**
-		 * 开始
-		 */
-		start(data?: any): Promise<any>;
-
-		/**
-		 * 执行一次
-		 */
-		once(data?: any): Promise<any>;
-
-		/**
-		 * 停止
-		 */
-		stop(data?: any): Promise<any>;
-
-		/**
-		 * 单个信息
-		 */
-		info(data?: any): Promise<TaskInfoEntity>;
-
-		/**
-		 * 分页查询
-		 */
-		page(data?: any): Promise<TaskInfoPageResponse>;
-
-		/**
-		 * 日志
-		 */
-		log(data?: any): Promise<any>;
-
-		/**
-		 * 新增
-		 */
-		add(data?: any): Promise<any>;
-
-		/**
-		 * 权限标识
-		 */
-		permission: {
-			delete: string;
-			update: string;
-			start: string;
-			once: string;
-			stop: string;
-			info: string;
-			page: string;
-			log: string;
-			add: string;
-		};
-
-		/**
-		 * 权限状态
-		 */
-		_permission: {
-			delete: boolean;
-			update: boolean;
-			start: boolean;
-			once: boolean;
-			stop: boolean;
-			info: boolean;
-			page: boolean;
-			log: boolean;
-			add: boolean;
-		};
-
-		request: Request;
-	}
-
-	interface UserAddress {
+	interface XianyuXianyu_config {
 		/**
 		 * 删除
 		 */
@@ -2092,17 +2377,17 @@ declare namespace Eps {
 		/**
 		 * 单个信息
 		 */
-		info(data?: any): Promise<UserAddressEntity>;
+		info(data?: any): Promise<XianyuConfigEntity>;
 
 		/**
 		 * 列表查询
 		 */
-		list(data?: any): Promise<UserAddressEntity[]>;
+		list(data?: any): Promise<XianyuConfigEntity[]>;
 
 		/**
 		 * 分页查询
 		 */
-		page(data?: any): Promise<UserAddressPageResponse>;
+		page(data?: any): Promise<XianyuXianyu_configPageResponse>;
 
 		/**
 		 * 新增
@@ -2136,7 +2421,7 @@ declare namespace Eps {
 		request: Request;
 	}
 
-	interface UserInfo {
+	interface XianyuXianyu_virtual_goods {
 		/**
 		 * 删除
 		 */
@@ -2150,17 +2435,17 @@ declare namespace Eps {
 		/**
 		 * 单个信息
 		 */
-		info(data?: any): Promise<UserInfoEntity>;
+		info(data?: any): Promise<XianyuVirtualGoodsEntity>;
 
 		/**
 		 * 列表查询
 		 */
-		list(data?: any): Promise<UserInfoEntity[]>;
+		list(data?: any): Promise<XianyuVirtualGoodsEntity[]>;
 
 		/**
 		 * 分页查询
 		 */
-		page(data?: any): Promise<UserInfoPageResponse>;
+		page(data?: any): Promise<XianyuXianyu_virtual_goodsPageResponse>;
 
 		/**
 		 * 新增
@@ -2190,6 +2475,30 @@ declare namespace Eps {
 			page: boolean;
 			add: boolean;
 		};
+
+		request: Request;
+	}
+
+	interface XianyuXianyu_virtual_order {
+		/**
+		 * 单个信息
+		 */
+		info(data?: any): Promise<XianyuVirtualOrderEntity>;
+
+		/**
+		 * 分页查询
+		 */
+		page(data?: any): Promise<XianyuXianyu_virtual_orderPageResponse>;
+
+		/**
+		 * 权限标识
+		 */
+		permission: { info: string; page: string };
+
+		/**
+		 * 权限状态
+		 */
+		_permission: { info: boolean; page: boolean };
 
 		request: Request;
 	}
@@ -2206,7 +2515,7 @@ declare namespace Eps {
 
 	type Request = (options: RequestOptions) => Promise<any>;
 
-	type DictKey = "brand" | "occupation";
+	type DictKey = "brand" | "occupation" | "product_category";
 
 	type Service = {
 		request: Request;
@@ -2224,12 +2533,22 @@ declare namespace Eps {
 				user: BaseSysUser;
 			};
 		};
+		db: Db;
+		comm: Comm;
 		demo: { goods: DemoGoods; tenant: DemoTenant };
 		dict: { info: DictInfo; type: DictType };
 		plugin: { info: PluginInfo };
 		recycle: { data: RecycleData };
+		redeem: {
+			points_record: RedeemPoints_record;
+			redeem_code: RedeemRedeem_code;
+			redeem_log: RedeemRedeem_log;
+		};
 		space: { info: SpaceInfo; type: SpaceType };
-		task: { info: TaskInfo };
-		user: { address: UserAddress; info: UserInfo };
+		xianyu: {
+			xianyu_config: XianyuXianyu_config;
+			xianyu_virtual_goods: XianyuXianyu_virtual_goods;
+			xianyu_virtual_order: XianyuXianyu_virtual_order;
+		};
 	};
 }
